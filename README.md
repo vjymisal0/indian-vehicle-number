@@ -1,5 +1,10 @@
 # indian-vehicle-number
 
+[![npm version](https://img.shields.io/npm/v/indian-vehicle-number.svg)](https://www.npmjs.com/package/indian-vehicle-number)
+[![npm downloads](https://img.shields.io/npm/dm/indian-vehicle-number.svg)](https://www.npmjs.com/package/indian-vehicle-number)
+[![CI](https://github.com/vjymisal0/indian-vehicle-number/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/indian-vehicle-number/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Validate, parse and format Indian vehicle registration numbers, including Bharat (BH) series. Zero runtime dependencies, ESM and CommonJS, TypeScript types included.
 
 ## Install
