@@ -68,3 +68,7 @@ Defence (arrow) plates, diplomatic plates (`CD`, `CC`, `UN`), temporary registra
 ## License
 
 MIT
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
