@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- LICENSE names Vijay Misal as the copyright holder.
+- CI tests Node 18, 20, 22 and 24 (was only 20).
+
 ## 0.1.4
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
