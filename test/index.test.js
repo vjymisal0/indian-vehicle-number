@@ -49,6 +49,24 @@ test("rejects BH numbers from before the scheme started in 2021", () => {
   assert.equal(parse("20BH1234AA"), null);
 });
 
+test("rejects BH letters that the rules leave out (I and O)", () => {
+  for (const input of ["22 BH 1234 I", "22 BH 1234 O", "22 BH 1234 AI", "22BH1234OA", "22bh1234io"]) {
+    assert.equal(parse(input), null, input);
+  }
+  assert.equal(parse("22 BH 1234 HJ").series, "HJ");
+  assert.equal(parse("22 BH 1234 NP").series, "NP");
+});
+
+test("rejects letters outside A to Z that turn into A to Z in capitals", () => {
+  // The German sharp s becomes SS, the long s becomes S and the dotless i becomes I.
+  for (const input of ["MH 12 \u00df 1234", "MH 12 \u017f 1234", "MH 12 \u0131 1234", "\u017fk 01 A 1234", "22 BH 1234 \u00df"]) {
+    assert.equal(parse(input), null, input);
+    assert.equal(normalize(input), null, input);
+  }
+  assert.equal(getStateName("\u017fk"), null);
+  assert.equal(normalize("mh\u00a012\u00a0ab\u00a01234"), "MH12AB1234", "a no-break space is still a separator");
+});
+
 test("flags legacy state codes", () => {
   const r = parse("OR 02 AB 1234");
   assert.equal(r.stateName, "Odisha");

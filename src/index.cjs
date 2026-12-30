@@ -56,13 +56,18 @@ const STATES = Object.freeze(
 // rather than RTO 51. Without separators the RTO takes up to two digits.
 const SEP = "[ .-]*";
 const STANDARD = new RegExp(`^([A-Z]{2})${SEP}(\\d{1,2})${SEP}((?:[A-Z]${SEP}){0,3})(\\d{1,4})$`);
-const BH = new RegExp(`^(\\d{2})${SEP}BH${SEP}(\\d{4})${SEP}([A-Z]{1,2})$`);
+// Central Motor Vehicles Rules 1989, rule 50(8), added by G.S.R. 594(E) of 26 August 2021:
+// 0001 to 9999, then one or two letters excluding I and O.
+const BH = new RegExp(`^(\\d{2})${SEP}BH${SEP}(\\d{4})${SEP}([A-HJ-NP-Z]{1,2})$`);
 // The Bharat series was introduced in 2021.
 const BH_FIRST_YEAR = 21;
 
+// Only a to z. toUpperCase() alone would turn letters such as the German sharp s into "SS".
+const upper = (s) => s.replace(/[a-z]+/g, (letters) => letters.toUpperCase());
+
 function clean(input) {
   if (typeof input !== "string") return null;
-  return input.trim().toUpperCase().replace(/\s+/g, " ");
+  return upper(input.trim()).replace(/\s+/g, " ");
 }
 
 const strip = (s) => s.replace(/[ .-]/g, "");
@@ -119,7 +124,7 @@ function format(input) {
 
 function getStateName(code) {
   if (typeof code !== "string") return null;
-  return STATES[code.toUpperCase()]?.name ?? null;
+  return STATES[upper(code)]?.name ?? null;
 }
 
 module.exports = { STATES, parse, isValid, normalize, format, getStateName };

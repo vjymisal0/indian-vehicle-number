@@ -62,9 +62,11 @@ Input may use spaces, dashes or dots and any letter case.
 ## Rules
 
 - **Standard:** `SS RR XXX NNNN`: a known state/UT code, a 1–2 digit RTO code (not `00`), 0–3 series letters, and a 1–4 digit number (not `0000`).
-- **BH series:** `YY BH NNNN XX`: year `21` or later (the scheme started in 2021), 4 digits, 1–2 letters.
+- **BH series:** `YY BH NNNN XX`: year `21` or later (the scheme started in 2021), 4 digits (not `0000`), and 1–2 letters without `I` and `O`, which the rules leave out. A year in the future is not refused.
 - **Legacy codes** (`OR`, `TS`, `UA`, `DN`) are accepted and flagged with `legacy: true`.
 - Write the number with spaces when the RTO code is a single digit: `GJ51234` is read as RTO `51`, while `GJ 5 1234` is read as RTO `5`.
+- `normalize` removes the spaces, so it loses that difference: `GJ 5 1234` and `GJ 51 234` both become `GJ51234`. Store the `format` result, or the `rto` and `number` from `parse`, if you accept numbers without series letters.
+- Leading zeros are kept: `KA 1 M 4321` and `KA 01 M 4321` give different results.
 
 ## Not covered
 

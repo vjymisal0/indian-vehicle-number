@@ -1,6 +1,6 @@
 {
   "name": "indian-vehicle-number",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -55,7 +55,7 @@
     "type": "git",
     "url": "git+https://github.com/vjymisal0/indian-vehicle-number.git"
   },
-  "homepage": "https://github.com/vjymisal0/indian-vehicle-number#readme",
+  "homepage": "https://indian-vehicle-number.vijaymisal.tech",
   "bugs": "https://github.com/vjymisal0/indian-vehicle-number/issues",
   "engines": {
     "node": ">=18"
